@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090816">
+  <meta name="apple-itunes-app" content="app-id=6801269489">
+  <title>Join BoxFinder Project</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#090816;color:#e8e8f5;line-height:1.55;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+    main{max-width:560px;width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);border-radius:24px;padding:clamp(24px,6vw,42px);box-shadow:0 18px 60px rgba(0,0,0,.35);text-align:center}
+    .brand{font-weight:850;background:linear-gradient(135deg,#4f6ef7,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin-bottom:12px;color:#fff;letter-spacing:-.04em}
+    p{font-size:16px;color:#c9c9dc;margin-top:12px}
+    a.button{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;min-height:48px;padding:13px 20px;border-radius:999px;background:#4f6ef7;color:#fff;text-decoration:none;font-weight:750;box-shadow:0 10px 28px rgba(79,110,247,.28)}
+    a.button:hover{background:#3a58e0}
+    .secondary{font-size:14px;color:#9b9bb8;margin-top:18px}
+    .code{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px;margin-top:16px;color:#bfc8ff}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Join a <span class="brand">BoxFinder</span> project</h1>
+    <p id="message">Opening BoxFinder…</p>
+    <a class="button" id="openLink" href="/support.html">Open in BoxFinder</a>
+    <p class="secondary">If the app does not open, install or update BoxFinder, then tap the invite link again.</p>
+    <p class="code" id="inviteCode" hidden></p>
+  </main>
+  <script>
+    const WEB_APP_URL = 'https://boxfinder-wjas.netlify.app/';
+    const params = new URLSearchParams(window.location.search);
+    const invite = params.get('join') || '';
+    const openLink = document.getElementById('openLink');
+    const message = document.getElementById('message');
+    const inviteCode = document.getElementById('inviteCode');
+
+    if (invite) {
+      openLink.href = WEB_APP_URL + '?join=' + encodeURIComponent(invite);
+      message.textContent = 'If BoxFinder is installed, this invite may open in the app automatically. Otherwise, continue in the web version.';
+      inviteCode.hidden = false;
+      inviteCode.textContent = 'Invite payload: ' + invite;
+    } else {
+      message.textContent = 'This invite link is missing its project code. Ask the sender to create a new invite link.';
+      openLink.href = '/support.html';
+      openLink.textContent = 'Get help';
+    }
+  </script>
+</body>
+</html>

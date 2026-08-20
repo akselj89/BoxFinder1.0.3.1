@@ -1,0 +1,21 @@
+{
+  "bundleIdentifier": "com.boxfinder.app",
+  "appName": "BoxFinder",
+  "displayName": "BoxFinder",
+  "appStoreCategory": {
+    "primary": "Productivity",
+    "secondary": "Utilities"
+  },
+  "privacy": {
+    "cameraUsageDescription": "BoxFinder uses the camera to scan or add photos of boxes and their contents.",
+    "photoLibraryUsageDescription": "BoxFinder uses your photo library so you can attach existing photos to boxes and their contents.",
+    "photoLibraryAddUsageDescription": "BoxFinder can save generated or exported images to your photo library when you choose to do so."
+  },
+  "associatedDomains": [
+    "applinks:boxfinder-public.web.app"
+  ],
+  "assets": {
+    "appIconSet": "AppIcon.appiconset",
+    "splashImage": "assets/boxfinder-logo-source.png"
+  }
+}
